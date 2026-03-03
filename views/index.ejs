@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <link rel="stylesheet" href="/style.css">
+
+  <meta charset="utf-8" />
+  <title><%= appName || 'Scholarship Portal' %></title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* 1. CSS Variables for easy theming */
+    :root {
+      --primary-blue: #0A66C2;
+      --accent-blue: #0d8cff;
+      --light-bg: #f5f7fa;
+      --text-dark: #1f2937;
+      --text-medium: #4b5563;
+      --shadow-light: 0 4px 12px rgba(0, 0, 0, 0.05);
+      --card-hover-bg: #f0f8ff;
+    }
+    
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      /* REMOVED: overflow: hidden - this was cutting off content */
+    }
+
+    /* Background image styles */
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: var(--text-dark);
+      line-height: 1.6;
+      
+      /* Background image */
+      /* background-image: url("/public/img/sf.jpg"); */
+      background-image: url("/img/sf.jpg");
+
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+    }
+
+    /* Optional dark overlay for better readability */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.2);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 58px;
+      width: 100%;
+      background-color: #0b3c74;
+      color: white;
+      display: flex;
+      align-items: center;
+      padding-left: 24px;
+      padding-right: 24px;
+      margin: 0;
+      box-sizing: border-box;
+      z-index: 1000;
+    }
+
+    .navbar-title {
+      font-size: 18px;
+      font-weight: 600;
+      flex: 1;
+    }
+
+    .navbar-links a {
+      color: white;
+      text-decoration: none;
+      margin-left: 22px;
+      font-size: 14px;
+    }
+
+    .navbar-links a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 768px) {
+      .navbar {
+        padding: 0 16px;
+      }
+      .navbar-links a {
+        margin-left: 14px;
+        font-size: 13px;
+      }
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      max-width: 820px;
+      margin: 100px auto 40px;
+      padding: 24px;
+      text-align: center;
+      border-radius: 12px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    }
+
+    h1 {
+      color: var(--primary-blue);
+      margin-bottom: 4px;
+      font-weight: 700;
+      font-size: 2.2rem;
+    }
+
+    p.lead {
+      color: var(--text-medium);
+      margin-top: 0;
+      font-size: 1.1rem;
+      margin-bottom: 30px;
+    }
+
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      align-items: center;
+    }
+
+    a.card {
+      width: 100%;
+      max-width: 520px;
+      padding: 18px 25px;
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(8px);
+      border-radius: 12px;
+      box-shadow: var(--shadow-light);
+      border-left: 5px solid var(--primary-blue);
+      color: var(--primary-blue);
+      font-size: 19px;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.25s ease;
+    }
+
+    .card-content {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      line-height: 1.2;
+    }
+
+    a.card span {
+      display: flex;
+      align-items: center;
+    }
+
+    a.card small {
+      color: var(--text-medium);
+      font-weight: 400;
+      font-size: 13px;
+      margin-top: 2px;
+    }
+
+    a.card:hover {
+      background: var(--card-hover-bg);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      transform: translateY(-2px);
+      border-left-color: var(--accent-blue);
+    }
+
+    .card .icon {
+      font-size: 26px;
+      margin-right: 12px;
+      color: var(--accent-blue);
+    }
+
+    .footer {
+      margin-top: 100px;
+      font-size: 14px;
+      color: var(--text-medium);
+      border-top: 1px solid #e0e0e0;
+      padding-top: 15px;
+    }
+
+    @media (max-width: 520px) {
+      .container {
+        padding: 15px;
+        margin: 80px 20px 20px;
+      }
+      h1 {
+        font-size: 1.8rem;
+      }
+      p.lead {
+        font-size: 1rem;
+      }
+      a.card {
+        font-size: 17px;
+        padding: 15px 20px;
+      }
+      .card .icon {
+        font-size: 22px;
+      }
+      .card-content {
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- TOP NAV BAR -->
+  <div class="navbar">
+    <div class="navbar-title">Scholarship Portal</div>
+    <div class="navbar-links">
+      <a href="http://localhost:3000/">Home</a>
+      <a href="/about">About</a>
+      <a href="/public/page2.html">Documents</a>
+      <a href="/public/page4.html">FAQs</a>
+    </div>
+  </div>
+
+  <div class="container">
+    <h1><%= appName || 'Scholarship Portal' %></h1>
+    <p class="lead">Centralized platform for managing scholarship applications, status checks, and administrative reviews.</p>
+
+    <div class="links">
+      <a class="card" href="/apply">
+        <div class="card-content">
+          <span><span class="icon">✍️</span> Apply for Scholarship</span>
+          <small>Start your application form and upload all required documents.</small>
+        </div>
+      </a>
+
+      <a class="card" href="#" onclick="openStatus(event)">
+        <div class="card-content">
+          <span><span class="icon">🔍</span> Check Application Status</span>
+          <small>View the current processing stage using your unique Application ID.</small>
+        </div>
+      </a>
+
+      <a class="card" href="/admin/login">
+        <div class="card-content">
+          <span><span class="icon">🧑‍💻</span> Admin & Reviewer Login</span>
+          <small>Secure portal for administrators to review and manage applications.</small>
+        </div>
+      </a>
+    </div>
+
+    <div class="footer">
+      &copy; 2025 Scholarship Portal | Developed for MCA Project - 252010049 / 252011046 (+91-1234567890)
+    </div>
+  </div>
+
+  <script>
+    function openStatus(e){
+      e.preventDefault();
+      const id = prompt('Please enter your unique Application ID to check your status:');
+      if (id) window.location.href = '/status?id=' + encodeURIComponent(id.trim());
+    }
+  </script>
+</body>
+</html>

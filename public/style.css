@@ -1,0 +1,211 @@
+/* public/style.css */
+
+/* 1) Theme variables */
+:root{
+  --primary-blue: #0A66C2;
+  --accent-blue: #0d8cff;
+  --light-bg: #f5f7fa;
+  --text-dark: #1f2937;
+  --text-medium: #4b5563;
+  --shadow-light: 0 4px 12px rgba(0, 0, 0, 0.05);
+  --card-hover-bg: #f0f8ff;
+}
+
+/* 2) Base layout */
+*{ box-sizing: border-box; }
+
+html, body{
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+}
+
+body{
+  font-family: 'Poppins', sans-serif;
+  color: var(--text-dark);
+  line-height: 1.6;
+
+  /* Background image */
+  background-image: url("/public/img/sf.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+
+  position: relative;
+}
+
+/* Optional dark overlay for readability */
+body::before{
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.25);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* 3) Navbar */
+.navbar{
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+
+  height: 58px;
+  width: 100%;
+
+  background-color: #0b3c74;
+  color: #fff;
+
+  display: flex;
+  align-items: center;
+
+  padding: 0 24px;
+  z-index: 1000;
+}
+
+.navbar-title{
+  font-size: 18px;
+  font-weight: 600;
+  flex: 1;
+}
+
+.navbar-links a{
+  color: #fff;
+  text-decoration: none;
+  margin-left: 22px;
+  font-size: 14px;
+}
+
+.navbar-links a:hover{
+  text-decoration: underline;
+}
+
+@media (max-width: 768px){
+  .navbar{ padding: 0 16px; }
+  .navbar-links a{
+    margin-left: 14px;
+    font-size: 13px;
+  }
+}
+
+/* 4) Main container/card */
+.container{
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+
+  max-width: 820px;
+  margin: 100px auto 40px;
+  padding: 24px;
+  text-align: center;
+
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+h1{
+  color: var(--primary-blue);
+  margin: 0 0 4px;
+  font-weight: 700;
+  font-size: 2.2rem;
+}
+
+p.lead{
+  color: var(--text-medium);
+  margin: 0 0 30px;
+  font-size: 1.1rem;
+}
+
+/* 5) Cards/links */
+.links{
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+}
+
+a.card{
+  width: 100%;
+  max-width: 520px;
+  padding: 18px 25px;
+
+  text-decoration: none;
+  color: var(--primary-blue);
+
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(8px);
+
+  border-radius: 12px;
+  box-shadow: var(--shadow-light);
+  border-left: 5px solid var(--primary-blue);
+
+  font-size: 19px;
+  font-weight: 600;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  transition: all 0.25s ease;
+}
+
+.card-content{
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.2;
+}
+
+a.card span{
+  display: flex;
+  align-items: center;
+}
+
+a.card small{
+  color: var(--text-medium);
+  font-weight: 400;
+  font-size: 13px;
+  margin-top: 2px;
+}
+
+a.card:hover{
+  background: var(--card-hover-bg);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
+  border-left-color: var(--accent-blue);
+}
+
+.card .icon{
+  font-size: 26px;
+  margin-right: 12px;
+  color: var(--accent-blue);
+}
+
+/* 6) Footer */
+.footer{
+  margin-top: 100px;
+  font-size: 14px;
+  color: var(--text-medium);
+  border-top: 1px solid #e0e0e0;
+  padding-top: 15px;
+}
+
+/* 7) Mobile tweaks */
+@media (max-width: 520px){
+  .container{
+    padding: 15px;
+    margin: 80px 20px 20px;
+  }
+
+  h1{ font-size: 1.8rem; }
+  p.lead{ font-size: 1rem; }
+
+  a.card{
+    font-size: 17px;
+    padding: 15px 20px;
+  }
+
+  .card .icon{ font-size: 22px; }
+  .card-content{ align-items: center; }
+}

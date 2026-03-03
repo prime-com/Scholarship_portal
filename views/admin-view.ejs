@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Application Details</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+     html, body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+
+  height: 58px;
+  width: 100%;
+
+  background-color: #0b3c74;
+  color: white;
+
+  display: flex;
+  align-items: center;
+
+  padding-left: 24px;
+  padding-right: 24px;
+
+  margin: 0;
+  box-sizing: border-box;
+
+  overflow: hidden;
+}
+
+
+  .navbar-title {
+    font-size: 18px;
+    font-weight: 600;
+    flex: 1;
+  }
+
+  .navbar-links a {
+    color: white;
+    text-decoration: none;
+    margin-left: 22px;
+    font-size: 14px;
+  }
+
+  .navbar-links a:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 768px) {
+    .navbar {
+      padding: 0 16px;
+    }
+
+    .navbar-links a {
+      margin-left: 14px;
+      font-size: 13px;
+  }
+}
+
+    body { font-family: 'Poppins', sans-serif; background:#f5f7ff; padding:18px; }
+    .wrap { max-width:900px; margin:12px auto; }
+    .top { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
+    .card { background:white; padding:14px; border-radius:8px; box-shadow:0 6px 18px rgba(20,30,60,0.04); margin-bottom:12px; }
+    .thumbs { display:flex; gap:8px; flex-wrap:wrap; }
+    .thumbs img { max-width:200px; max-height:160px; border:1px solid #ddd; border-radius:6px; }
+    .meta { display:flex; gap:20px; flex-wrap:wrap; }
+    .meta div { min-width:150px; }
+    textarea { width:100%; min-height:80px; padding:8px; border-radius:6px; border:1px solid #ccc; }
+    .btn { padding:8px 12px; border-radius:6px; text-decoration:none; display:inline-block; margin-right:8px; border:0; cursor:pointer; }
+    .btn-approve { background:#17a34a; color:white; }
+    .btn-reject { background:#d33a3a; color:white; }
+    .small { color:#555; font-size:13px; }
+    .buttons { margin-top : 30px;}
+  </style>
+</head>
+<body>
+   <!-- TOP NAV BAR -->
+  <div class="navbar">
+    <div class="navbar-title">Scholarship Portal</div>
+    <div class="navbar-links">
+      <a href="http://localhost:3000/">Home</a>
+      <a href="/about">About</a>
+      <a href="page2.html">Documents</a>
+      <a href="page4.html">FAQs</a>
+    </div>
+  </div>
+
+
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h2 style="margin-top:50px;color:#0b63ce">Application #<%= app.id %></h2>
+        <div class="small">Student: <strong><%= app.studentName %></strong> — <%= app.studentEmail %></div>
+      </div>
+      <div class="buttons">
+        <a href="/admin/dashboard" class="btn">← Back</a>
+        <a href="/admin/logout" class="btn">Logout</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0">Details</h3>
+      <div class="meta">
+        <div><strong>Roll No:</strong> <div class="small"><%= app.rollNo %></div></div>
+        <div><strong>Course:</strong> <div class="small"><%= app.course || '-' %></div></div>
+        <div><strong>Category:</strong> <div class="small"><%= app.category || '-' %></div></div>
+        <div><strong>Status:</strong> <div class="small"><%= app.status %></div></div>
+        <div>
+      <strong>Scholarship:</strong>
+      <div class="small"><%= app.scholarship_name || '-' %></div>
+    </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0">Uploaded Documents</h3>
+      <% if (!files || files.length === 0) { %>
+        <p>No documents uploaded.</p>
+      <% } else { %>
+        <div class="thumbs">
+          <% files.forEach(function(f){ %>
+            <div>
+              <a href="<%= f %>" target="_blank">
+                <img src="<%= f %>" alt="doc">
+              </a>
+              <div class="small" style="text-align:center;margin-top:6px"><%= f.split('/').pop() %></div>
+            </div>
+          <% }) %>
+        </div>
+      <% } %>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0">Messages / Admin Notes</h3>
+      <% if (!messages || messages.length === 0) { %>
+        <p class="small">No messages yet.</p>
+      <% } else { %>
+        <% messages.forEach(function(m){ %>
+          <div style="border-bottom:1px solid #eee; padding:8px 0;">
+            <div class="small"><strong><%= m.fromRole %></strong> — <%= new Date(m.createdAt).toLocaleString() %></div>
+            <div><%= m.text %></div>
+          </div>
+        <% }) %>
+      <% } %>
+
+      <form method="POST" action="/admin/reject/<%= app.id %>" style="margin-top:12px;">
+        <label for="reason"><strong>Reject reason (optional):</strong></label>
+        <textarea id="reason" name="reason" placeholder="Explain why you are rejecting (student will see this)"></textarea>
+        <div style="margin-top:10px;">
+          <button type="submit" class="btn btn-reject">Reject</button>
+        </div>
+      </form>
+
+      <form method="POST" action="/admin/approve/<%= app.id %>" style="display:inline-block; margin-top:8px;">
+        <button type="submit" class="btn btn-approve">Approve</button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

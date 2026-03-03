@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Scholarship - Apply</title>
+
+  <link rel="stylesheet" href="/public/style.css" />
+
+  <style>
+  html, body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+
+  height: 58px;
+  width: 100%;
+
+  background-color: #0b3c74;
+  color: white;
+
+  display: flex;
+  align-items: center;
+
+  padding-left: 24px;
+  padding-right: 24px;
+
+  margin: 0;
+  box-sizing: border-box;
+
+  overflow: hidden;
+}
+
+
+  .navbar-title {
+    font-size: 18px;
+    font-weight: 600;
+    flex: 1;
+  }
+
+  .navbar-links a {
+    color: white;
+    text-decoration: none;
+    margin-left: 22px;
+    font-size: 14px;
+  }
+
+  .navbar-links a:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 768px) {
+    .navbar {
+      padding: 0 16px;
+    }
+
+    .navbar-links a {
+      margin-left: 14px;
+      font-size: 13px;
+  }
+}
+    body {
+      font-family: 'Poppins', sans-serif;     
+      background: #f5f7ff;
+      padding: 20px;
+    }
+    .card {
+      max-width: 700px;
+      margin: 70px auto;
+      background: white;
+      padding: 18px;
+      border-radius: 8px;
+      box-shadow: 0 6px 18px rgba(20,30,60,0.06);
+    }
+    h2 {
+      color: #0b63ce;
+      margin-top: 0;
+    }
+    label {
+      display: block;
+      margin: 10px 0 6px;
+      font-weight: 600;
+    }
+    input[type="text"],
+    input[type="email"],
+    select {
+      width: 96%;
+      padding: 8px 10px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+    }
+    .row {
+      display: flex;
+      gap: 12px;
+    }
+    .col {
+      flex: 1;
+    }
+    .small {
+      max-width: 220px;
+    }
+    .muted {
+      color: #666;
+      font-size: 13px;
+      margin-top: 6px;
+    }
+    .btn {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 0;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: #0b63ce;
+      color: white;
+    }
+    .btn-secondary {
+      background: #eef0f6;
+      color: #222;
+      margin-left: 8px;
+    }
+    .hint {
+      font-size: 13px;
+      color: #444;
+      margin-top: 3px;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+
+<body>
+<div class="navbar">
+    <div class="navbar-title">Scholarship Portal</div>
+    <div class="navbar-links">
+      <a href="http://localhost:3000/">Home</a>
+      <a href="/about">About</a>
+      <a href="page2.html">Documents</a>
+      <a href="page4.html">FAQs</a>
+
+    </div>
+  </div>
+  <div class="card">
+    <h2>Scholarship Application</h2>
+
+    <!-- IMPORTANT: enctype + name="photos" MUST match backend -->
+    <form action="/apply" method="POST" enctype="multipart/form-data" id="applyForm">
+
+      <label for="name">Full Name *</label>
+      <input type="text" id="name" name="name" required minlength="3" pattern="[A-Za-z ]+" title="Only alphabets and spaces are allowed" />
+
+      <label for="rollno">Roll Number *</label>
+      <input type="text" id="rollno" name="rollno" required maxlength="12" pattern="[0-9]+" title="Only numeric value is allowed"/>
+
+      <label for="email">Email *</label>
+      <input type="email" id="email" name="email" required title="Please enter the valid E-mail format" />
+
+      <div class="row">
+        <div class="col">
+          <label for="course">Course</label>
+          <input type="text" id="course" name="course" placeholder="e.g. MCA" />
+        </div>
+
+        <div class="col small">
+          <label for="category">Category</label>
+          <select id="category" name="category">
+            <option value="">-- Select --</option>
+            <option>OPEN</option>
+            <option>SC</option>
+            <option>ST</option>
+            <option>OBC</option>
+            <option>EWS</option>
+            <option>SEBC</option>
+          </select>
+          <label for="scholarship_name">Scholarship Name</label>
+<select id="scholarship_name" name="scholarship_name" required>
+  <option value="">-- Select Scholarship --</option>
+
+      <option>Rajarshi Chhatrapati Shahu Maharaj Shikshan Shulkh Shishyavrutti Yojna</option>
+      <option>Bharatratna Dr. Babasaheb Aambedkar Swadhar Yojna</option>
+      <option>Pandit Dindayal Upadhyay Swayam Yojna</option>
+      <option>Dnyanjyoti Savitribai Phule Aadhar Yojna</option>
+      <option>Post-Matric Scholarship for persons with disability (State Government)</option>
+      <option>AICTE - SAKSHAM Scholarship Scheme (Central Government)</option>
+      <option>Government of India Post-Matric Scholarship</option>
+      <option>Post-Matric Tuition Fee and Examination Fee (Freeship)</option>
+      <option>Post Matric Scholarship Scheme (Government Of India)</option>
+      <option>Vocational Education Fee Reimbursement</option>
+</select>
+
+        </div>
+      </div>
+
+      <label for="photos">Upload Documents *</label>
+      <div class="hint">
+        Check documents required on homepage → "Documents Required (Category Wise)"
+      </div>
+      <input
+        type="file"
+        id="photos"
+        name="photos"
+        accept=".jpg,.jpeg,.png,.pdf"
+        multiple
+        required
+      />
+
+      <p class="muted">
+      Upload required documents (jpg / png / pdf).  
+      Max 6 files, each ≤ 5MB.
+      </p>
+
+      <button type="submit" class="btn btn-primary">
+        Submit Application
+      </button>
+
+      <button type="reset" class="btn btn-secondary">
+        Reset
+      </button>
+
+    </form>
+
+    <p class="muted" style="margin-top:12px">After submission you'll see an application id [NOTE IT] and a link to check status.</p>
+    
+  </div>
+
+  <script>
+    // Client-side validation (safe, optional, no backend conflict)
+    document.getElementById('applyForm').addEventListener('submit', function (e) {
+      const files = document.getElementById('photos').files;
+
+      if (!files || files.length === 0) {
+        alert('Please upload at least one document.');
+        e.preventDefault();
+        return;
+      }
+
+      if (files.length > 6) {
+        alert('You can upload a maximum of 6 files only.');
+        e.preventDefault();
+        return;
+      }
+
+      for (let f of files) {
+        if (f.size > 5 * 1024 * 1024) {
+          alert('Each file must be 5MB or smaller.');
+          e.preventDefault();
+          return;
+        }
+        if (!/\.(jpg|jpeg|png|pdf)$/i.test(f.name)) {
+          alert('Only JPG, PNG, and PDF files are allowed.');
+          e.preventDefault();
+          return;
+        }
+      }
+    });
+  </script>
+
+</body>
+</html>

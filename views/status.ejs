@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Application Status</title>
+  <style>
+
+  html, body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+
+  height: 58px;
+  width: 100%;
+
+  background-color: #0b3c74;
+  color: white;
+
+  display: flex;
+  align-items: center;
+
+  padding-left: 24px;
+  padding-right: 24px;
+
+  margin: 0;
+  box-sizing: border-box;
+
+  overflow: hidden;
+}
+
+
+  .navbar-title {
+    font-size: 18px;
+    font-weight: 600;
+    flex: 1;
+  }
+
+  .navbar-links a {
+    color: white;
+    text-decoration: none;
+    margin-left: 22px;
+    font-size: 14px;
+  }
+
+  .navbar-links a:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 768px) {
+    .navbar {
+      padding: 0 16px;
+    }
+
+    .navbar-links a {
+      margin-left: 14px;
+      font-size: 13px;
+  }
+}
+    body { font-family: 'Poppins', sans-serif; background:#f5f7ff; padding:20px; }
+    .card { max-width:720px; margin:70px auto; background:white; padding:18px; border-radius:8px; box-shadow:0 6px 18px rgba(20,30,60,0.04); }
+    .thumb { max-width:50px; max-height:50px; border:1px solid #ddd; border-radius:6px; margin:6px; }
+    .badge { padding:6px 8px; border-radius:6px; color:white; font-weight:700; }
+    .pending { background:#ef8f00; margin-top : 20px;}
+    .approved { background:#17a34a; }
+    .rejected { background:#d33a3a; }
+    .small { color:#555; font-size:13px; margin-bottom : 15px;}
+    .messages { margin-top:12px; }
+    .msg { border-bottom:1px solid #eee; padding:8px 0; }
+    .msg .meta { font-size:12px; color:#666; }
+    .actions { margin-top:14px; }
+    a.button { display:inline-block; padding:8px 12px; border-radius:6px; text-decoration:none; color:white; background:#0b63ce; }
+    a.secondary { background:#eef0f6; color:#222; margin-left:-2px; }
+  </style>
+</head>
+<body>
+   <!-- TOP NAV BAR -->
+  <div class="navbar">
+    <div class="navbar-title">Scholarship Portal</div>
+    <div class="navbar-links">
+      <a href="http://localhost:3000/">Home</a>
+      <a href="/about">About</a>
+      <a href="page2.html">Documents</a>
+      <a href="page4.html">FAQs</a>
+
+    </div>
+  </div>
+
+
+
+  <div class="card">
+    <h2>Application Status — ID #<%= app.id %></h2>
+    <div class="small">Name: <strong><%= app.studentName %></strong> — <%= app.studentEmail %></div>
+
+    <div style="margin-top:8px;">
+      <% if (app.status === 'pending') { %>
+        <span class="badge pending">Status : Pending</span>
+      <% } else if (app.status === 'approved') { %>
+        <span class="badge approved">Status : Approved</span>
+      <% } else { %>
+        <span class="badge rejected">Status : Rejected</span>
+      <% } %>
+    </div>
+
+    <hr style="margin:14px 0">
+
+    <h4>Details:</h4>
+    <p><strong>Roll No:</strong> <%= app.rollNo %></p>
+    <p><strong>Course:</strong> <%= app.course || '-' %></p>
+    <p><strong>Category:</strong> <%= app.category || '-' %></p>
+
+    <hr style="margin:14px 0">
+
+    <h4>Uploaded Documents</h4>
+    <% if (!files || files.length === 0) { %>
+      <p class="small">No documents uploaded.</p>
+    <% } else { %>
+      <div style="display:flex;flex-wrap:wrap;">
+        <% files.forEach(function(f){ %>
+          <a href="<%= f %>" target="_blank">
+            <img src="doc.png" class="thumb" alt="doc">
+          </a>
+        <% }) %>
+      </div>
+    <% } %>
+
+    <hr style="margin:14px 0">
+
+    <h4>Messages:</h4>
+    <% if (!messages || messages.length === 0) { %>
+      <p class="small">No messages.</p>
+    <% } else { %>
+      <div class="messages">
+        <% messages.forEach(function(m){ %>
+          <div class="msg">
+            <div class="meta"><strong><%= m.fromRole %></strong> • <%= new Date(m.createdAt).toLocaleString() %></div>
+            <div><%= m.text %></div>
+          </div>
+        <% }) %>
+      </div>
+    <% } %>
+
+    <div class="actions">
+      <% if (app.status === 'rejected') { %>
+        <a href="/edit/<%= app.id %>" class="button">Edit & Resubmit</a>
+      <% } %>
+ 
+      <a href="/" class="secondary" style="text-decoration:none; padding:8px 12px; border-radius:6px;">Back to Home</a>
+
+      
+    </div>
+  </div>
+</body>
+</html>

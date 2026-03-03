@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Documents Required for Categories</title>
+
+  <style>
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+
+  height: 58px;
+  width: 100%;
+
+  background-color: #0b3c74;
+  color: white;
+
+  display: flex;
+  align-items: center;
+
+  padding-left: 24px;
+  padding-right: 24px;
+
+  margin: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+
+  .navbar-title {
+    font-size: 18px;
+    font-weight: normal;
+    flex: 1;
+  }
+
+  .navbar-links a {
+    color: white;
+    text-decoration: none;
+    margin-left: 22px;
+    font-size: 14px;
+  
+  }
+
+  .navbar-links a:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 768px) {
+    .navbar {
+      padding: 0 16px;
+    }
+
+    .navbar-links a {
+      margin-left: 14px;
+      font-size: 13px;
+  }
+}
+ body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background-color: #f2f6fb;
+      color: #222;
+    }
+
+    /* =========================
+       MAIN CONTAINER
+    ========================= */
+    .container {
+      max-width: 900px;
+      margin: 90px auto;
+      background: #ffffff;
+      padding: 28px 36px;
+      border: 1px solid #d6e0ef;
+    }
+
+    /* =========================
+       HEADINGS
+    ========================= */
+    h1 {
+      text-align: center;
+      color: #0b3c74;
+      font-size: 26px;
+      margin-bottom: 18px;
+    }
+
+    h1 u {
+      text-decoration: none;
+      border-bottom: 2px solid #0b3c74;
+      padding-bottom: 4px;
+    }
+
+    h2 {
+      font-size: 18px;
+      color: #0b63ce;
+      margin-top: 28px;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #cdddf2;
+    }
+
+    /* =========================
+       LISTS
+    ========================= */
+    ul {
+      margin: 10px 0 0 18px;
+      padding: 0;
+    }
+
+    li {
+      margin-bottom: 8px;
+      font-size: 15px;
+    }
+
+    /* =========================
+       RESPONSIVE
+    ========================= */
+    @media (max-width: 768px) {
+      .navbar {
+        padding: 0 16px;
+      }
+
+      .container {
+        margin: 15px;
+        padding: 20px;
+      }
+
+      .navbar-links a {
+        margin-left: 14px;
+        font-size: 13px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- TOP NAV BAR -->
+  <div class="navbar">
+    <div class="navbar-title">Scholarship Portal</div>
+    <div class="navbar-links">
+      <a href="http://localhost:3000/">Home</a>
+      <a href="/about">About</a>
+      <a href="page2.html">Documents</a>
+      <a href="page4.html">FAQs</a>
+
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="container">
+
+    <h1><u>Documents Required for Categories</u></h1>
+
+    <h2>OPEN / General (Common)</h2>
+    <ul>
+      <li>Income certificate (if required by scheme)</li>
+      <li>Aadhar Card (or other ID proof)</li>
+      <li>SSC & HSC / previous year mark sheets</li>
+      <li>College fee receipts / DTE allotment letter</li>
+      <li>Bank passbook copy (for direct transfer)</li>
+    </ul>
+
+    <h2>SC / ST</h2>
+    <ul>
+      <li>Caste certificate (SC/ST) issued by competent authority</li>
+      <li>Income certificate (if scholarship requires income limit)</li>
+      <li>Academic mark sheets</li>
+      <li>Aadhar card and passport-size photograph</li>
+    </ul>
+
+    <h2>OBC / SBC</h2>
+    <ul>
+      <li>Category certificate (OBC/SBC/VJNT)</li>
+      <li>Income certificate (for schemes with income cap)</li>
+      <li>Academic mark sheets and fee receipts</li>
+      <li>Aadhar card & bank details</li>
+    </ul>
+
+    <h2>EWS (Economically Weaker Section)</h2>
+    <ul>
+      <li>EWS certificate / Income & asset declaration</li>
+      <li>Academic mark sheets</li>
+      <li>Aadhar / ID proof</li>
+      <li>College fee receipt</li>
+    </ul>
+
+    <h2>SEBC</h2>
+    <ul>
+      <li>Minority community certificate</li>
+      <li>Income certificate</li>
+      <li>Mark sheets and ID proof</li>
+      <li>Any other document specified by the scheme</li>
+    </ul>
+
+  </div>
+
+</body>
+</html>

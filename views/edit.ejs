@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Edit / Resubmit Application</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+
+  html, body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+
+  height: 58px;
+  width: 100%;
+
+  background-color: #0b3c74;
+  color: white;
+
+  display: flex;
+  align-items: center;
+
+  padding-left: 24px;
+  padding-right: 24px;
+
+  margin: 0;
+  box-sizing: border-box;
+
+  overflow: hidden;
+}
+
+
+  .navbar-title {
+    font-size: 18px;
+    font-weight: 600;
+    flex: 1;
+  }
+
+  .navbar-links a {
+    color: white;
+    text-decoration: none;
+    margin-left: 22px;
+    font-size: 14px;
+  }
+
+  .navbar-links a:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 768px) {
+    .navbar {
+      padding: 0 16px;
+    }
+
+    .navbar-links a {
+      margin-left: 14px;
+      font-size: 13px;
+  }
+}
+    body {
+      font-family: 'Poppins', sans-serif;
+      background:#f5f7ff;
+      padding:18px;
+    }
+    .wrap {
+      max-width:900px;
+      margin:12px auto;
+    }
+    .card {
+      background:white;
+      padding:16px;
+      border-radius:8px;
+      box-shadow:0 6px 18px rgba(20,30,60,0.04);
+      margin-bottom:20px;
+    }
+    .topcard {
+      background:white;
+      padding:16px;
+      border-radius:8px;
+      box-shadow:0 6px 18px rgba(20,30,60,0.04);
+      margin-top:80px;
+      margin-bottom:20px;
+
+    }
+    h2 {
+      margin-top:0px;
+      color:#0b63ce;
+    }
+    .small {
+      font-size:13px;
+      color:#555;
+    }
+    .thumb {
+      max-width:160px;
+      max-height:120px;
+      border:1px solid #ddd;
+      border-radius:6px;
+    }
+    button {
+      cursor:pointer;
+    }
+    .btn {
+      padding:8px 12px;
+      border-radius:6px;
+      border:0;
+      margin-right:8px;
+    }
+    .btn-delete {
+      background:#d33;
+      color:white;
+    }
+    .btn-submit {
+      background:#0b63ce;
+      color:white;
+    }
+  </style>
+</head>
+
+<body>
+   <!-- TOP NAV BAR -->
+  <div class="navbar">
+    <div class="navbar-title">Scholarship Portal</div>
+    <div class="navbar-links">
+      <a href="http://localhost:3000/">Home</a>
+      <a href="/about">About</a>
+      <a href="page2.html">Documents</a>
+      <a href="page4.html">FAQs</a>
+
+    </div>
+  </div>
+<div class="wrap">
+
+  <!-- HEADER -->
+  <div class="topcard">
+    <h2>Edit / Resubmit Application</h2>
+    <p class="small">
+      Application ID: <strong>#<%= app.id %></strong><br>
+      Status: <strong><%= app.status %></strong>
+    </p>
+  </div>
+
+  <!-- EXISTING DOCUMENTS -->
+  <div class="card">
+    <h3>Uploaded Documents</h3>
+
+    <% if (!files || files.length === 0) { %>
+      <p class="small">No documents uploaded.</p>
+    <% } else { %>
+      <% files.forEach(function(f){ %>
+        <div style="display:inline-block;text-align:center;margin:8px;">
+          <a href="<%= f %>" target="_blank">
+            <img src="<%= f %>" class="thumb">
+          </a>
+
+          <!-- DELETE BUTTON -->
+          <form
+            method="POST"
+            action="/edit/<%= app.id %>/delete-file"
+            style="margin-top:6px;"
+          >
+            <input type="hidden" name="filePath" value="<%= f %>">
+            <button type="submit" class="btn btn-delete">
+              Delete
+            </button>
+          </form>
+        </div>
+      <% }) %>
+    <% } %>
+  </div>
+
+  <!-- UPLOAD NEW DOCUMENTS -->
+  <div class="card">
+    <h3>Upload New Documents</h3>
+
+    <form
+      method="POST"
+      action="/edit/<%= app.id %>"
+      enctype="multipart/form-data"
+    >
+      <input type="file" name="photos" multiple required>
+      <br><br>
+      <button type="submit" class="btn btn-submit">
+        Resubmit Application
+      </button>
+    </form>
+  </div>
+
+  <!-- BACK -->
+  <div class="card">
+    <a href="/status?id=<%= app.id %>">← Back to Status</a>
+  </div>
+
+</div>
+</body>
+</html>
